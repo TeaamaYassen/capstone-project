@@ -94,9 +94,10 @@ void loop() {
     doc["ip"]       = ethernet_ip();
     doc["ts_ms"]    = now;
 
-    Serial.print("POST occupancy -> ");
-    bool ok = post_json(SERVER_HOST, SERVER_PORT, SERVER_PATH, doc);
-    Serial.println(ok ? "OK" : "FAILED");
+Serial.print("POST occupancy -> ");
+bool ok = post_json(ethernet_client(), SERVER_HOST, SERVER_PORT, SERVER_PATH, doc);
+Serial.println(ok ? "OK" : "FAILED");
+
   }
 
   // ==================================================
