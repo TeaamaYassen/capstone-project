@@ -4,12 +4,11 @@
 
 // --- SET THESE TO YOUR WIRING ---
 static const int PIN_SCK  = 8;
-static const int PIN_MISO = 9;
+static const int PIN_MISO = 1;
 static const int PIN_MOSI = 10;
 static const int PIN_CS   = 7;
+
 static EthernetClient ethClient;
-
-
 static byte mac[] = { 0x02, 0x32, 0xC3, 0x00, 0x00, 0x01 };
 
 bool ethernet_begin() {
