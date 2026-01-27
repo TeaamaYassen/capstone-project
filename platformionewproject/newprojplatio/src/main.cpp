@@ -7,7 +7,6 @@ void setup() {
 
   Serial.println("\n=== Ethernet Bring-Up Test ===");
 
-  // Try DHCP a few times (don’t hang forever)
   for (int i = 0; i < 10; i++) {
     if (ethernet_begin()) break;
     Serial.println("Retrying in 2s...");
@@ -16,9 +15,17 @@ void setup() {
 
   Serial.print("Ethernet IP: ");
   Serial.println(ethernet_ip());
+
+  if (ethernet_ready()) {
+    ethernet_web_begin();
+    Serial.print("Open in browser: http://");
+    Serial.println(ethernet_ip());
+  }
 }
 
 void loop() {
+  ethernet_web_poll();
+
   static unsigned long lastPrint = 0;
   if (millis() - lastPrint > 5000) {
     lastPrint = millis();
